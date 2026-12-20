@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Helm Charts · John Buhay</title>
+    <meta
+      name="description"
+      content="Search John Buhay’s Helm charts, inspect release metadata and copy versioned install commands."
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Audiowide&family=JetBrains+Mono:wght@400;600;700&family=Montserrat:wght@400;500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="./style.css" />
+    <script defer src="./app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <a class="brand" href="https://johnbuhay.github.io/"
+          ><i></i>johnbuhay</a
+        >
+        <nav>
+          <a href="#directory" aria-current="page">Charts</a
+          ><a href="https://johnbuhay.github.io/skills/">Skills</a
+          ><a href="https://johnbuhay.github.io/">Portfolio</a
+          ><a href="https://github.com/johnbuhay/charts">GitHub</a>
+        </nav>
+        <button id="theme" aria-label="Switch color theme">SYS:DARK</button>
+      </div>
+    </header>
+    <section>
+      <div class="wrap">
+        <div class="intro">
+          <small>JOHNBUHAY / KUBERNETES</small>
+          <h1>Helm charts<span>.</span></h1>
+          <p>Browse releases and install charts from my Helm repository.</p>
+          <div class="terminal">
+            <code
+              >helm repo add johnbuhay https://johnbuhay.github.io/charts/</code
+            ><button>Copy</button>
+          </div>
+        </div>
+        <pre aria-label="Helm ship’s wheel" role="img">
+               ▄██▄
+               ▀██▀
+     ▄▄     ▄████████▄     ▄▄
+    ▀███▄▄██▀   ██   ▀██▄▄███▀
+       ▀███▄    ██    ▄███▀
+       ██  ▀█▄  ██  ▄█▀  ██
+      ██     ▀██████▀     ██
+      ██       ▀██▀       ██
+<span> ▄██▄▄██▄▄▄▄         ▄▄▄▄▄██▄▄██▄
+ ▀██▀▀██▀▀▀▀ H E L M ▀▀▀▀▀██▀▀██▀</span>
+      ██       ▄██▄       ██
+      ██     ▄██████▄     ██
+       ██  ▄█▀  ██  ▀█▄  ██
+       ▄███▀    ██    ▀███▄
+    ▄███▀▀██▄   ██   ▄██▀▀███▄
+     ▀▀     ▀████████▀     ▀▀
+               ▄██▄
+               ▀██▀</pre>
+      </div>
+    </section>
+    <main class="wrap" id="directory">
+      <div class="toolbar">
+        <input
+          type="search"
+          id="search"
+          aria-label="Search charts"
+          placeholder="Search charts, keywords, versions…  /"
+        />
+        <div id="filters"></div>
+      </div>
+      <div class="heading">
+        <h2>Charts</h2>
+        <small id="stats" role="status">Loading…</small>
+      </div>
+      <div id="results"></div>
+      <template id="row"
+        ><article>
+          <div class="icon" aria-hidden="true">⎈</div>
+          <div class="info">
+            <button class="name"></button>
+            <p></p>
+          </div>
+          <div class="version"></div>
+          <button class="install">Install</button>
+        </article></template
+      >
+      <footer>
+        <a href="./index.yaml">index.yaml ↗</a
+        ><a href="https://github.com/johnbuhay/charts">Source on GitHub ↗</a>
+      </footer>
+    </main>
+    <dialog aria-labelledby="title">
+      <div class="heading">
+        <h2 id="title"></h2>
+        <button id="close">Esc / Close</button>
+      </div>
+      <p id="summary"></p>
+      <label
+        >Chart version
+        <select id="versions"></select
+      ></label>
+      <h3>Install</h3>
+      <div class="terminal">
+        <code>helm repo add johnbuhay https://johnbuhay.github.io/charts/</code
+        ><button>Copy</button>
+      </div>
+      <div class="terminal">
+        <code id="command"></code><button>Copy</button>
+      </div>
+      <h3>Release details</h3>
+      <dl></dl>
+      <a id="archive">Download chart ↓</a>
+    </dialog>
+  </body>
+</html>

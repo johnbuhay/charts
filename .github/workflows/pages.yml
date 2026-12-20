@@ -64,6 +64,8 @@ jobs:
             git -C archive -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Archive charts from $GITHUB_SHA"
             git -C archive push origin HEAD:gh-pages
           fi
+      - name: Build chart directory from the published index
+        run: python3 ci/directory.py site
       - uses: actions/upload-pages-artifact@v4
         with:
           path: site

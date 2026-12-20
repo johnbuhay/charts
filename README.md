@@ -42,3 +42,22 @@ The workflow tests the chart, retains immutable packages on the gh-pages branch,
 and deploys the archives and a fresh index.yaml through GitHub Pages (Actions source).
 Reusing a version with changed contents fails the build. Removing a source directory
 does not remove previously published versions.
+
+## Chart directory
+
+[Browse charts](https://johnbuhay.github.io/charts/). The Pages job runs
+`python3 ci/directory.py site` after Helm generates the index. It copies the
+static UI and exports the index entries as JSON, preserving Helm version order.
+Only the generated site needs to be served. For a local preview after installing
+the test prerequisites, run from the repository root:
+
+```sh
+preview=$(mktemp -d)
+mkdir "$preview/charts"
+for chart in charts/*/Chart.yaml; do helm package "$(dirname "$chart")" -d "$preview/charts"; done
+helm repo index "$preview/charts"
+python3 ci/directory.py "$preview/charts"
+python3 -m http.server 5181 --bind 127.0.0.1 --directory "$preview"
+```
+
+Open http://127.0.0.1:5181/charts/. Local previews include only the versions packaged locally.
