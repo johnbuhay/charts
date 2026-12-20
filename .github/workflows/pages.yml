@@ -1,0 +1,81 @@
+name: Publish Helm repository
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: chart-pages
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: azure/setup-helm@v4
+        with:
+          version: v3.19.0
+      - name: Validate and package charts
+        run: |
+          python3 -m pip install PyYAML
+          python3 ci/test.py
+          mkdir incoming
+          for chart in charts/*/Chart.yaml; do
+            dir=$(dirname "$chart")
+            if test -f "$dir/Chart.lock"; then helm dependency build "$dir"; fi
+            helm lint --strict "$dir"
+            helm template smoke "$dir" > /dev/null
+            helm package "$dir" -d incoming
+          done
+      - name: Retain published versions and rebuild the index
+        run: |
+          if git ls-remote --exit-code origin refs/heads/gh-pages; then
+            git fetch origin gh-pages
+            git worktree add --detach archive FETCH_HEAD
+          else
+            test "$?" = 2
+            git worktree add --detach archive HEAD
+            git -C archive switch --orphan gh-pages
+          fi
+          for pkg in incoming/*.tgz; do
+            dest="archive/${pkg##*/}"
+            if test -f "$dest"; then
+              old=$(mktemp -d)
+              new=$(mktemp -d)
+              tar -xzf "$dest" -C "$old"
+              tar -xzf "$pkg" -C "$new"
+              diff -qr "$old" "$new" || { echo "Bump the chart version for $pkg"; exit 1; }
+            else
+              cp "$pkg" "$dest"
+            fi
+          done
+          mkdir site
+          cp archive/*.tgz site/
+          helm repo index site
+          git -C archive add -- '*.tgz'
+          if ! git -C archive diff --cached --quiet; then
+            git -C archive -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Archive charts from $GITHUB_SHA"
+            git -C archive push origin HEAD:gh-pages
+          fi
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+  deploy:
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: pages

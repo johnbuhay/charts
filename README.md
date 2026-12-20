@@ -24,3 +24,21 @@ python3 ci/test.py
 The suite checks strict linting, deterministic rendering, upgrade overrides, selectors,
 configuration rollouts, invalid inputs and packaged output. It needs no Kubernetes cluster.
 The override fixture deliberately scales to zero.
+
+## Use the Helm repository
+
+```sh
+helm repo add johnbuhay https://johnbuhay.github.io/charts/
+helm repo update johnbuhay
+helm search repo johnbuhay --versions
+helm show values johnbuhay/web
+```
+
+## Publish
+
+Put each chart under `charts/<name>/` and bump its Chart.yaml version whenever
+packaged files change. Push to main or run **Publish Helm repository** on main.
+The workflow tests the chart, retains immutable packages on the gh-pages branch,
+and deploys the archives and a fresh index.yaml through GitHub Pages (Actions source).
+Reusing a version with changed contents fails the build. Removing a source directory
+does not remove previously published versions.
