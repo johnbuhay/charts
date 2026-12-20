@@ -1,20 +1,4 @@
 const $ = (selector) => document.querySelector(selector);
-const theme = $("#theme");
-function setTheme(value) {
-  document.documentElement.dataset.theme = value;
-  theme.textContent = "SYS:" + value.toUpperCase();
-}
-try {
-  setTheme(localStorage.getItem("chart-theme") === "light" ? "light" : "dark");
-} catch {}
-theme.onclick = () => {
-  setTheme(
-    document.documentElement.dataset.theme === "dark" ? "light" : "dark",
-  );
-  try {
-    localStorage.setItem("chart-theme", document.documentElement.dataset.theme);
-  } catch {}
-};
 for (const button of document.querySelectorAll(".terminal button")) {
   let timer;
   button.onclick = async () => {

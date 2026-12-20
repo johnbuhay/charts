@@ -1,0 +1,85 @@
+/* Keep in sync with Skills and Charts. See personal-brand. */
+html { scrollbar-gutter: stable; }
+.site-bar {
+  width: min(100% - 44px, 1024px);
+  margin: auto;
+  min-height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 26px;
+  border-bottom: 1px solid var(--border-subtle);
+  -webkit-font-smoothing: auto;
+  font: 400 14px/1.5 Audiowide, sans-serif;
+}
+.site-bar a { text-decoration: none; color: var(--text-secondary); }
+.site-bar .wordmark {
+  display: flex;
+  align-items: center;
+  letter-spacing: -.025em;
+  color: var(--text-primary);
+  font-size: 21px;
+}
+.wordmark::before {
+  content: "";
+  width: 7px;
+  height: 23px;
+  margin: 0 36px 0 4px;
+  transform: skew(-20deg);
+  background: var(--accent-teal);
+  box-shadow: 10px 0 var(--accent-purple), 20px 0 var(--accent-pink);
+}
+.site-bar nav { display: flex; gap: 24px; margin-left: auto; }
+.site-bar nav a { display: grid; place-items: center; min-height: 40px; position: relative; }
+.site-bar nav :is(a:hover, [aria-current]) { color: var(--accent-teal); }
+.site-bar [aria-current]::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 18px;
+  height: 2px;
+  background: currentColor;
+}
+[data-theme="light"] .site-bar nav :is([aria-current], a:hover) { color: #00766c; }
+.site-bar #brand-theme {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 92px;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  border-radius: 4px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font: 600 11px/1.2 "JetBrains Mono Variable", "JetBrains Mono", monospace;
+  text-transform: uppercase;
+  box-shadow: none;
+  cursor: pointer;
+}
+#brand-theme::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-teal);
+  box-shadow: 0 0 8px var(--accent-teal);
+}
+.site-bar #brand-theme:hover { border-color: var(--accent-teal); }
+.site-bar :focus-visible { outline: 2px solid var(--accent-pink); outline-offset: 3px; }
+@media (max-width: 900px) {
+  .site-bar { flex-wrap: wrap; padding: 14px 0 10px; gap: 10px; }
+  .site-bar nav { order: 3; width: 100%; justify-content: space-between; gap: 4px; }
+}
+@media (max-width: 540px) {
+  .site-bar { font-size: 13px; }
+  .site-bar .wordmark { font-size: 18px; }
+  .site-bar nav { display: grid; grid-template-columns: repeat(3, 1fr); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .site-bar { view-transition-name: site-bar; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 140ms; }
+}

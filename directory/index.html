@@ -13,22 +13,22 @@
       href="https://fonts.googleapis.com/css2?family=Audiowide&family=JetBrains+Mono:wght@400;600;700&family=Montserrat:wght@400;500;600;700&display=swap"
     />
     <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="./navigation.css" />
+    <script src="./navigation.js"></script>
     <script defer src="./app.js"></script>
   </head>
   <body>
-    <header>
-      <div class="wrap">
-        <a class="brand" href="https://johnbuhay.github.io/"
-          ><i></i>johnbuhay</a
-        >
-        <nav aria-label="Primary">
-          <a href="https://johnbuhay.github.io/">Portfolio</a>
-          <a href="https://johnbuhay.github.io/skills/">Skills</a>
-          <a href="#directory" aria-current="page">Charts</a>
-          <a href="https://github.com/johnbuhay/charts">GitHub</a>
-        </nav>
-        <button id="theme" aria-label="Switch color theme">SYS:DARK</button>
-      </div>
+    <header class="site-bar">
+      <a class="wordmark" href="/">johnbuhay</a>
+      <nav aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/about/">About</a>
+        <a href="/projects/">Projects</a>
+        <a href="/skills/">Skills</a>
+        <a href="/charts/" aria-current="page">Charts</a>
+        <a href="/blog/">Blog</a>
+      </nav>
+      <button id="brand-theme" type="button" aria-label="Switch theme">SYS:DARK</button>
     </header>
     <section>
       <div class="wrap">

@@ -71,13 +71,10 @@ body {
   margin: auto;
   padding-inline: 24px;
 }
-header .wrap,
 section .wrap,
 .heading,
 .toolbar,
 footer,
-nav,
-.brand,
 .terminal,
 #filters,
 label {
@@ -86,12 +83,8 @@ label {
   justify-content: space-between;
   gap: 18px;
 }
-header,
 section {
   border-bottom: 1px solid var(--border-subtle);
-}
-header .wrap {
-  min-height: 74px;
 }
 a {
   text-decoration: none;
@@ -104,31 +97,6 @@ small,
 #archive,
 .name:hover {
   color: var(--accent-teal);
-}
-nav,
-.brand {
-  font:
-    14px Audiowide,
-    sans-serif;
-}
-nav {
-  margin-left: auto;
-  color: var(--text-secondary);
-  gap: 26px;
-}
-.brand {
-  font-size: 21px;
-  letter-spacing: -0.025em;
-}
-i {
-  width: 7px;
-  height: 23px;
-  background: var(--accent-teal);
-  box-shadow:
-    10px 0 var(--accent-purple),
-    20px 0 var(--accent-pink);
-  transform: skew(-20deg);
-  margin: 0 18px 0 4px;
 }
 code,
 button,
@@ -177,10 +145,6 @@ button:hover,
 :focus-visible {
   outline: 2px solid var(--accent-pink);
   outline-offset: 3px;
-}
-#theme:before {
-  content: "● ";
-  color: var(--accent-teal);
 }
 section {
   overflow: clip;
@@ -359,16 +323,6 @@ dd {
   margin: 0;
 }
 @media (max-width: 760px) {
-  header .wrap {
-    flex-wrap: wrap;
-    padding-block: 16px;
-  }
-  nav {
-    order: 3;
-    width: 100%;
-    gap: 8px;
-    font-size: 12px;
-  }
   section .wrap {
     display: block;
     position: relative;
@@ -420,9 +374,6 @@ dd {
   }
   small {
     font-size: 10px;
-  }
-  .brand {
-    font-size: 17px;
   }
   .captain {
     width: 24vw;
