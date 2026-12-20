@@ -183,6 +183,7 @@ button:hover,
   color: var(--accent-teal);
 }
 section {
+  overflow: clip;
   background: var(--hero-glow);
 }
 section .wrap {
@@ -190,6 +191,26 @@ section .wrap {
 }
 .intro {
   width: min(620px, 67%);
+  position: relative;
+  isolation: isolate;
+}
+.intro::before {
+  content: "";
+  position: absolute;
+  inset: auto -14% auto -22%;
+  top: 50%;
+  aspect-ratio: 840 / 440;
+  transform: translateY(-50%);
+  pointer-events: none;
+  z-index: -1;
+  background: var(--accent-teal);
+  mask:
+    url("./nautical-chart.svg") center / 100% auto no-repeat,
+    radial-gradient(ellipse at 39% 48%, rgb(0 0 0 / 20%) 10%, black 51%) center / 100% auto,
+    linear-gradient(to right, transparent, black 12% 85%, transparent),
+    linear-gradient(transparent, black 14% 86%, transparent) center / 100% 100% no-repeat;
+  mask-composite: intersect;
+  opacity: 0.15;
 }
 small {
   letter-spacing: 0.07em;

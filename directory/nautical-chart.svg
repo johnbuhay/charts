@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 440" fill="none" stroke="white" stroke-width=".85">
+  <defs>
+    <pattern id="grid" width="84" height="84" patternUnits="userSpaceOnUse">
+      <path d="M84 0H0V84" opacity=".55"/>
+      <path d="M0 5V0H5M79 0H84V5M0 79V84H5"/>
+    </pattern>
+    <path id="bank" d="M-25 295Q43 312 79 270T145 223C196 211 150 170 195 166S260 191 275 155S243 123 295 85S387 108 412 39Q427 5 486 -15"/>
+    <path id="shoal" d="M375 474C390 410 448 445 480 380S572 366 597 310S697 285 725 249S763 202 867 210"/>
+    <path id="point" d="M0 -63L6 -11L0 0L-6 -11Z M0 -63V0"/>
+    <g id="arm">
+      <use href="#point"/>
+      <use href="#point" transform="rotate(45) scale(.68)"/>
+      <path d="M0 -74V-66M-5 -71H5"/>
+    </g>
+  </defs>
+  <path fill="url(#grid)" stroke="none" d="M0 0H840V440H0Z"/>
+  <use href="#bank"/>
+  <use href="#bank" x="-13" y="-10"/>
+  <use href="#bank" x="-31" y="-18"/>
+  <use href="#bank" x="-59" y="-22" stroke-dasharray="3 3"/>
+  <use href="#bank" x="-80" y="-40"/>
+  <use href="#shoal"/>
+  <use href="#shoal" x="14" y="12"/>
+  <use href="#shoal" x="37" y="21" stroke-dasharray="3 3"/>
+  <use href="#shoal" x="48" y="42"/>
+  <g transform="translate(675 119)">
+    <path d="M-720 0H190M0 -140V350M-325 325L140 -140M-140 -140L190 190M-700 290L180 -75M-340 -140L180 75M-58 -140L142 340M58 -140L-142 340" opacity=".55"/>
+    <circle r="66"/><circle r="60" stroke-dasharray="1 4.236" stroke-width="5"/>
+    <circle r="54"/><circle r="10"/>
+    <use href="#arm"/><use href="#arm" transform="rotate(90)"/>
+    <use href="#arm" transform="rotate(180)"/><use href="#arm" transform="rotate(270)"/>
+  </g>
+  <g font-family="monospace" font-size="11" stroke="none" fill="white" text-anchor="middle">
+    <text x="675" y="37">N</text><text x="758" y="123">E</text>
+    <text x="675" y="207">S</text><text x="592" y="123">W</text>
+    <text x="137" y="119">12</text><text x="248" y="74">23</text>
+    <text x="358" y="118">37</text><text x="524" y="62">42</text>
+    <text x="525" y="385">16</text><text x="625" y="275">28</text>
+    <text x="741" y="341">8</text><text x="225" y="382">54</text>
+  </g>
+</svg>
