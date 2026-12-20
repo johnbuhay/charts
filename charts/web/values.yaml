@@ -1,0 +1,26 @@
+# replicaCount sets the number of Pods. Set to zero to suspend serving.
+replicaCount: 1
+# image selects an unprivileged NGINX image listening on port 8080.
+image: nginxinc/nginx-unprivileged:1.29.3-alpine
+# page contains trusted HTML served at /.
+page: "<h1>Hello from Helm</h1>"
+# servicePort sets the ClusterIP port (1–65535).
+servicePort: 80
+# podSecurityContext applies to all containers in the Pod.
+podSecurityContext:
+  # runAsNonRoot requires a numeric non-root user.
+  runAsNonRoot: true
+  # seccompProfile selects the syscall filter.
+  seccompProfile:
+    # type uses the container runtime's default profile.
+    type: RuntimeDefault
+# securityContext applies to the web container.
+securityContext:
+  # allowPrivilegeEscalation controls privilege gains.
+  allowPrivilegeEscalation: false
+  # readOnlyRootFilesystem keeps writes on the /tmp volume.
+  readOnlyRootFilesystem: true
+  # capabilities controls Linux privileges.
+  capabilities:
+    # drop removes unnecessary capabilities.
+    drop: ["ALL"]
