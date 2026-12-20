@@ -131,7 +131,6 @@ i {
   margin: 0 18px 0 4px;
 }
 code,
-pre,
 button,
 input,
 select,
@@ -187,7 +186,7 @@ section {
   background: var(--hero-glow);
 }
 section .wrap {
-  padding-block: 52px;
+  padding-block: 24px;
 }
 .intro {
   width: min(620px, 67%);
@@ -222,17 +221,22 @@ code:before {
   content: "$ ";
   color: var(--accent-teal);
 }
-pre {
-  margin: 0 auto;
-  font-size: clamp(11px, 1.35vw, 16px);
-  line-height: 1;
-  font-weight: 700;
-  color: var(--text-primary);
-  text-shadow: 2px 3px var(--accent-purple-dim);
+.captain {
+  position: relative;
+  width: 28%;
+  margin: auto;
+  aspect-ratio: 1 / 1.52;
   filter: drop-shadow(0 0 20px var(--accent-purple-dim));
 }
-pre span {
-  color: var(--accent-teal);
+.captain img {
+  width: 100%;
+  border-radius: 0 0 50% 50% / 0 0 25% 25%;
+}
+.captain svg {
+  position: absolute;
+  width: 90%;
+  left: 6%;
+  bottom: 0;
 }
 .toolbar {
   margin: 38px 0 24px;
@@ -349,15 +353,16 @@ dd {
     position: relative;
     padding-block: 36px;
   }
+  .intro p { max-width: calc(100% - 110px); }
   .intro,
   input {
     width: 100%;
   }
-  pre {
+  .captain {
     position: absolute;
     right: 20px;
     top: 22px;
-    font-size: 5px;
+    width: 100px;
   }
   .toolbar {
     align-items: start;
@@ -398,10 +403,10 @@ dd {
   .brand {
     font-size: 17px;
   }
-  pre {
-    font-size: 4px;
+  .captain {
+    width: 24vw;
     right: 12px;
-    top: 32px;
+    top: 16px;
   }
   footer {
     font-size: 11px;
