@@ -1,4 +1,8 @@
 const $ = (selector) => document.querySelector(selector);
+// The catalog is read from the Helm repository at view time, so a new release
+// shows up here without rebuilding this site.
+// index.json is a JSON copy of index.yaml, written by the helm-charts release.
+const indexPath = "/helm-charts/index.json";
 for (const button of document.querySelectorAll(".terminal button")) {
   let timer;
   button.onclick = async () => {
@@ -140,13 +144,24 @@ function directory(entries) {
   search.oninput = render;
   render();
 }
-fetch("./charts.json")
+fetch(indexPath)
   .then((response) => {
     if (!response.ok) throw Error(response.statusText);
     return response.json();
   })
-  .then(directory)
-  .catch(
-    () =>
-      ($("#stats").textContent = "Catalog unavailable. See index.yaml below."),
-  );
+  .then(({ entries }) => {
+    const base = new URL(indexPath, location.href);
+    for (const release of Object.values(entries).flat())
+      release.urls = release.urls.map((url) => new URL(url, base).href);
+    directory(
+      Object.fromEntries(
+        Object.entries(entries).filter(
+          ([, releases]) => releases.length,
+        ),
+      ),
+    );
+  })
+  .catch((error) => {
+    console.error(error);
+    $("#stats").textContent = "Catalog unavailable. See index.yaml below.";
+  });
